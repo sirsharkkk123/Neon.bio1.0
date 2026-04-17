@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>NeonBio Lite</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, #0a0014, #1a0033);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  width: 320px;
+  background: rgba(255,255,255,0.05);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #7a00ff;
+  text-align: center;
+}
+
+input, textarea {
+  width: 100%;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: #8000ff;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a64dff;
+}
+
+.profile {
+  display: none;
+}
+
+.link {
+  display: block;
+  margin: 8px 0;
+  padding: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  text-decoration: none;
+  color: #d6b3ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- CREAZIONE -->
+<div id="setup">
+  <h2>🎮 NeonBio Lite</h2>
+
+  <input id="name" placeholder="Nome">
+  <textarea id="bio" placeholder="Bio"></textarea>
+  <input id="link" placeholder="Link (Instagram / YouTube)">
+
+  <button onclick="create()">Crea profilo</button>
+</div>
+
+<!-- PROFILO -->
+<div id="profile" class="profile">
+  <h2 id="pname"></h2>
+  <p id="pbio"></p>
+
+  <a id="plink" class="link" target="_blank"></a>
+
+  <button onclick="reset()">🔄 Reset</button>
+</div>
+
+</div>
+
+<script>
+function create() {
+  let name = document.getElementById("name").value;
+  let bio = document.getElementById("bio").value;
+  let link = document.getElementById("link").value;
+
+  document.getElementById("setup").style.display = "none";
+  document.getElementById("profile").style.display = "block";
+
+  document.getElementById("pname").innerText = name;
+  document.getElementById("pbio").innerText = bio;
+
+  document.getElementById("plink").innerText = "Il mio link";
+  document.getElementById("plink").href = link;
+
+  localStorage.setItem("profile", JSON.stringify({name,bio,link}));
+}
+
+function reset() {
+  localStorage.removeItem("profile");
+  location.reload();
+}
+
+window.onload = () => {
+  let data = JSON.parse(localStorage.getItem("profile"));
+  if(data){
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("profile").style.display = "block";
+
+    document.getElementById("pname").innerText = data.name;
+    document.getElementById("pbio").innerText = data.bio;
+
+    document.getElementById("plink").innerText = "Il mio link";
+    document.getElementById("plink").href = data.link;
+  }
+}
+</script>
+
+</body>
+</html>
